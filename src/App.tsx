@@ -1,15 +1,26 @@
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+// import reactLogo from "./assets/react.svg";
+// import viteLogo from "/vite.svg";
 
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+
+import { HomePage } from "./pages/HomePage";
+import { CreatePage } from "./pages/CreatePage";
+import { JoinPage } from "./pages/JoinPage";
+import { LobbyPage } from "./pages/LobbyPage";
+import { Layout } from "./layout/Layout";
 
 function App() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <h1 className="text-3xl font-bold underline">
-        Tailwind is working if you see this text centered bold and underlined
-      </h1>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/create" element={<CreatePage />} />
+        <Route path="/join" element={<JoinPage />} />
+        <Route path="/join/:lobbyCode" element={<JoinPage />} />
+        <Route path="/lobby/:lobbyCode" element={<LobbyPage />} />
+      </Routes>
+    </Layout>
   );
 }
 
